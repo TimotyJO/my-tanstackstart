@@ -1,4 +1,6 @@
 import { neon } from '@neondatabase/serverless'
+import { PrismaClient } from './generated/prisma'
+import { PrismaNeon } from '@prisma/adapter-pg'
 
 let client: ReturnType<typeof neon>
 
@@ -11,3 +13,7 @@ export async function getClient() {
   }
   return client
 }
+
+const neonConnection = neon(process.env.DATABASE_URL!)
+const adapter = new PrismaNeon(neonConnection)
+export const prisma = new PrismaClient({ adapter })
